@@ -20,7 +20,7 @@ module CdkPro
         @client.delete_objects(bucket: @name, delete: { objects: objects, quiet: true })
       end
     rescue Aws::S3::Errors::NoSuchBucket
-      puts "    Bucket #{@name} doesn't exist"
+      nil
     end
   end
 end

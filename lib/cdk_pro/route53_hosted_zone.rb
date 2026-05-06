@@ -23,7 +23,7 @@ module CdkPro
         )
       end
     rescue Aws::Route53::Errors::NoSuchHostedZone
-      puts "    Hosted zone #{@zone_id} already gone"
+      nil
     end
   end
 end
