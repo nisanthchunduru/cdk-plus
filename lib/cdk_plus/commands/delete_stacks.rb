@@ -19,37 +19,23 @@ module CdkPlus
         stacks = Stack.matching(@pattern, client: @cf)
         abort "No stacks matching /#{@pattern.source}/" if stacks.empty?
 
-        if @options[:delete_dependents]
-          stacks = include_dependents(stacks)
-        end
-
-        puts "Found #{stacks.size} stack(s) to delete:"
+        puts "Found #{stacks.size} stack(s) matching"
         stacks.each { |s| puts "  - #{s.name}" }
 
-        ordered = StackDependencyTree.new(stacks.map(&:name), client: @cf).deletion_order
-        puts "\nDeletion order:"
-        ordered.each_with_index { |s, i| puts "  #{i + 1}. #{s}" }
+        deletion_order = StackDependencyTree.new(stacks, client: @cf).deletion_order
 
-        stack_map = stacks.each_with_object({}) { |s, h| h[s.name] = s }
-        ordered.each { |name| delete_stack(stack_map[name]) }
+        stacks_map = stacks.each_with_object({}) { |s, h| h[s.name] = s }
+        deletion_order.each do |stack_names|
+          threads = stack_names.map do |name|
+            stack = stacks_map[name] || Stack.new(name, client: @cf)
+            Thread.new { delete_stack(stack) }
+          end
+          threads.each(&:join)
+        end
         puts "\nDone."
       end
 
       private
-
-      def include_dependents(stacks)
-        known = stacks.each_with_object({}) { |s, h| h[s.name] = s }
-        stacks.each do |stack|
-          stack.exports.each do |export_name|
-            stack.imports(export_name).each do |importer|
-              next if known.key?(importer)
-              dep = Stack.new(importer, client: @cf)
-              known[importer] = dep
-            end
-          end
-        end
-        known.values
-      end
 
       def delete_stack(stack)
         puts "\nDeleting stack: #{stack.name}"

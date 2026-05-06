@@ -15,6 +15,12 @@ module CdkPlus
     def add_edge(from, to) = @edges[from] << to
     def sorted = tsort
 
+    def ranks
+      tsort_each_strongly_connected_component.slice_when do |a, b|
+        @edges[b.first].any? { |dep| a.include?(dep) }
+      end.map(&:flatten).to_a
+    end
+
     private
 
     def tsort_each_node(&block) = @nodes.each(&block)
