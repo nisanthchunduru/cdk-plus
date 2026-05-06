@@ -2,7 +2,7 @@
 
 require 'tsort'
 
-module CdkPro
+module CdkPlus
   class DependencyTree
     include TSort
 

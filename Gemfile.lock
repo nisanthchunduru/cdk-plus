@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    cdk-pro (0.1.0)
+    cdk-plus (0.1.0)
       aws-sdk-cloudformation (~> 1)
       aws-sdk-route53 (~> 1)
       aws-sdk-s3 (~> 1)
@@ -58,7 +58,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
-  cdk-pro!
+  cdk-plus!
   ruby-lsp (~> 0.23)
 
 BUNDLED WITH

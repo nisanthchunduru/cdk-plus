@@ -2,7 +2,7 @@
 
 require 'aws-sdk-route53'
 
-module CdkPro
+module CdkPlus
   class Route53HostedZone
     attr_reader :zone_id
 

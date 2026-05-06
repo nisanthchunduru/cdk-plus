@@ -2,7 +2,7 @@
 
 require 'aws-sdk-s3'
 
-module CdkPro
+module CdkPlus
   class S3Bucket
     attr_reader :name
 

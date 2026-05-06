@@ -6,7 +6,7 @@ require_relative '../stack_dependency_tree'
 require_relative '../s3_bucket'
 require_relative '../route53_hosted_zone'
 
-module CdkPro
+module CdkPlus
   module Commands
     class DeleteStacks
       def initialize(pattern, options = {})
@@ -29,11 +29,6 @@ module CdkPro
         ordered = StackDependencyTree.new(stacks.map(&:name), client: @cf).deletion_order
         puts "\nDeletion order:"
         ordered.each_with_index { |s, i| puts "  #{i + 1}. #{s}" }
-
-        unless @options[:yes]
-          print "\nProceed? [y/N] "
-          abort 'Aborted.' unless $stdin.gets&.chomp&.downcase == 'y'
-        end
 
         stack_map = stacks.each_with_object({}) { |s, h| h[s.name] = s }
         ordered.each { |name| delete_stack(stack_map[name]) }

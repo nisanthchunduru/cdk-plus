@@ -4,7 +4,7 @@ require 'set'
 require_relative 'stack'
 require_relative 'dependency_tree'
 
-module CdkPro
+module CdkPlus
   class StackDependencyTree
     def initialize(stacks, client: Aws::CloudFormation::Client.new)
       @stacks = stacks.map { |s| s.is_a?(Stack) ? s : Stack.new(s, client: client) }

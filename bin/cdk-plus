@@ -2,6 +2,6 @@
 # frozen_string_literal: true
 
 require 'bundler/setup'
-require_relative '../lib/cdk_pro/cli'
+require_relative '../lib/cdk_plus/cli'
 
-CdkPro::CLI.start(ARGV)
+CdkPlus::CLI.start(ARGV)

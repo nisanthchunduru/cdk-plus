@@ -2,7 +2,7 @@
 
 require 'aws-sdk-cloudformation'
 
-module CdkPro
+module CdkPlus
   class Stack
     ACTIVE_STATUSES = %w[
       CREATE_COMPLETE
